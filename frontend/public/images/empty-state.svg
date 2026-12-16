@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-labelledby="t">
+  <title id="t">Sin resultados</title>
+  <ellipse cx="120" cy="160" rx="82" ry="10" fill="#E2E8F0"/>
+  <rect x="58" y="34" width="104" height="122" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="58" y="34" width="104" height="24" rx="12" fill="#0B1F3A"/>
+  <rect x="58" y="46" width="104" height="12" fill="#0B1F3A"/>
+  <circle cx="74" cy="46" r="4" fill="#F59E0B"/>
+  <g fill="#E2E8F0">
+    <rect x="72" y="72" width="76" height="8" rx="4"/>
+    <rect x="72" y="90" width="58" height="8" rx="4"/>
+    <rect x="72" y="108" width="68" height="8" rx="4"/>
+    <rect x="72" y="126" width="44" height="8" rx="4"/>
+  </g>
+  <circle cx="160" cy="112" r="28" fill="#FEF3C7" stroke="#D97706" stroke-width="5"/>
+  <path d="M180 132l22 22" stroke="#D97706" stroke-width="9" stroke-linecap="round"/>
+  <path d="M150 104l20 16M170 104l-20 16" stroke="#B45309" stroke-width="4" stroke-linecap="round"/>
+</svg>

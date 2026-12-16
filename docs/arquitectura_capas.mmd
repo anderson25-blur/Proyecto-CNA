@@ -1,0 +1,35 @@
+flowchart TB
+  subgraph cliente [Presentación]
+    react[React 18 + Vite + Tailwind]
+    router[React Router y RoleRoute]
+    react --> router
+  end
+
+  subgraph aplicacion [Aplicación]
+    controllers[Controllers HTTP y Valid]
+    services[Servicios por interfaz]
+    mappers[Mappers Entity a DTO]
+    controllers --> services
+    services --> mappers
+  end
+
+  subgraph infraestructura [Infraestructura]
+    security[JWT + BCrypt + PreAuthorize]
+    repos[Repositorios y Specification]
+    reniec[DecolectaReniecClient]
+    export[Strategy Excel y PDF]
+    errors[GlobalExceptionHandler]
+  end
+
+  subgraph datos [Datos]
+    mysql[(MySQL 8)]
+  end
+
+  router -->|Axios /api| controllers
+  controllers --> security
+  services --> repos
+  services --> reniec
+  services --> export
+  repos --> mysql
+  reniec --> decolecta[API RENIEC Decolecta]
+  controllers --> errors

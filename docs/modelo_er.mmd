@@ -1,0 +1,41 @@
+erDiagram
+  POSTULANTES ||--o{ INSCRIPCIONES : registra
+  PROGRAMAS_ESTUDIO ||--o{ INSCRIPCIONES : ofrece
+  CONVOCATORIAS ||--o{ INSCRIPCIONES : convoca
+
+  POSTULANTES {
+    bigint id PK
+    char dni UK
+    varchar nombres
+    varchar apellidos
+    varchar colegio
+    varchar celular
+  }
+  PROGRAMAS_ESTUDIO {
+    bigint id PK
+    varchar nombre UK
+    varchar descripcion
+    boolean estado
+  }
+  CONVOCATORIAS {
+    bigint id PK
+    varchar nombre
+    date fecha_inicio
+    date fecha_fin
+    varchar estado
+  }
+  INSCRIPCIONES {
+    bigint id PK
+    datetime fecha
+    varchar estado
+    bigint postulante_id FK
+    bigint programa_id FK
+    bigint convocatoria_id FK
+  }
+  USUARIOS {
+    bigint id PK
+    varchar usuario UK
+    varchar password
+    varchar rol
+    boolean estado
+  }

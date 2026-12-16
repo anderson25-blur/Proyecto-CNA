@@ -1,0 +1,44 @@
+flowchart LR
+  postulante([Postulante])
+  operador([Operador])
+  consulta([Consulta])
+  admin([Administrador])
+  reniec([RENIEC / Decolecta])
+
+  uc1([Consultar identidad por DNI])
+  uc2([Registrar inscripción])
+  uc3([Imprimir constancia])
+  uc4([Iniciar sesión])
+  uc5([Ver dashboard])
+  uc6([Buscar y filtrar inscripciones])
+  uc7([Ver detalle])
+  uc8([Editar inscripción])
+  uc9([Anular inscripción])
+  uc10([Eliminar inscripción])
+  uc11([Exportar Excel o PDF])
+  uc12([Administrar programas])
+  uc13([Administrar convocatorias])
+  uc14([Administrar usuarios])
+
+  postulante --> uc1
+  postulante --> uc2
+  postulante --> uc3
+  uc1 -.-> reniec
+  uc2 --> uc3
+
+  operador --> uc4
+  consulta --> uc4
+  admin --> uc4
+  uc4 --> uc5
+  uc4 --> uc6
+  uc6 --> uc7
+  uc6 --> uc11
+
+  operador --> uc8
+  operador --> uc9
+  admin --> uc8
+  admin --> uc9
+  admin --> uc10
+  admin --> uc12
+  admin --> uc13
+  admin --> uc14

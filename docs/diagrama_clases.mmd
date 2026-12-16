@@ -1,0 +1,79 @@
+classDiagram
+  class Postulante {
+    +Long id
+    +String dni
+    +String nombres
+    +String apellidos
+    +String colegio
+    +String celular
+  }
+  class ProgramaEstudio {
+    +Long id
+    +String nombre
+    +String descripcion
+    +boolean estado
+  }
+  class Convocatoria {
+    +Long id
+    +String nombre
+    +LocalDate fechaInicio
+    +LocalDate fechaFin
+    +EstadoConvocatoria estado
+  }
+  class Inscripcion {
+    +Long id
+    +LocalDateTime fecha
+    +EstadoInscripcion estado
+  }
+  class Usuario {
+    +Long id
+    +String usuario
+    +String password
+    +RolUsuario rol
+    +boolean estado
+  }
+  class InscripcionPublicaService {
+    <<interface>>
+    +registrar(request)
+  }
+  class InscripcionAdminService {
+    <<interface>>
+    +resumen()
+    +listar()
+    +actualizar()
+    +anular()
+    +eliminar()
+    +exportar()
+  }
+  class IdentityProviderClient {
+    <<interface>>
+    +consultarDni(dni)
+  }
+  class DecolectaReniecClient
+  class ReporteExportStrategy {
+    <<interface>>
+    +formato()
+    +exportar(filas, metadata)
+  }
+  class ReporteMetadata {
+    <<record>>
+    +filtros
+    +emitido
+  }
+  class ExcelReporteStrategy
+  class PdfReporteStrategy
+  class ReporteExportFactory {
+    +obtener(formato)
+  }
+
+  Inscripcion --> Postulante
+  Inscripcion --> ProgramaEstudio
+  Inscripcion --> Convocatoria
+  InscripcionPublicaService ..> Inscripcion
+  InscripcionAdminService ..> Inscripcion
+  DecolectaReniecClient ..|> IdentityProviderClient
+  ExcelReporteStrategy ..|> ReporteExportStrategy
+  PdfReporteStrategy ..|> ReporteExportStrategy
+  ReporteExportFactory --> ReporteExportStrategy
+  ReporteExportStrategy ..> ReporteMetadata
+  InscripcionAdminService ..> ReporteExportFactory

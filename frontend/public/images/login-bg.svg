@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="t">
+  <title id="t">Fondo institucional del acceso administrativo</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#081629"/>
+      <stop offset="0.5" stop-color="#0B1F3A"/>
+      <stop offset="1" stop-color="#122D54"/>
+    </linearGradient>
+    <radialGradient id="glowBlue" cx="0.8" cy="0.15" r="0.6">
+      <stop offset="0" stop-color="#1D4ED8" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#1D4ED8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGold" cx="0.1" cy="0.95" r="0.55">
+      <stop offset="0" stop-color="#F59E0B" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0v40" fill="none" stroke="#FFFFFF" stroke-opacity="0.05"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#grid)"/>
+  <rect width="800" height="1000" fill="url(#glowBlue)"/>
+  <rect width="800" height="1000" fill="url(#glowGold)"/>
+  <g fill="none" stroke="#F59E0B" stroke-opacity="0.25" stroke-width="1.5">
+    <circle cx="640" cy="240" r="140"/>
+    <circle cx="640" cy="240" r="200"/>
+    <circle cx="640" cy="240" r="260" stroke-opacity="0.12"/>
+  </g>
+  <g fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="2">
+    <path d="M80 820l120-70 120 70-120 70z"/>
+    <path d="M200 890v60"/>
+  </g>
+</svg>

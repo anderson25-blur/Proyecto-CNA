@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.azure-deploy.local
+*.log
+.idea/
+.vscode/
+*.iml
+.DS_Store
+prompt_*.md
+
+backend/target/
+frontend/node_modules/
+frontend/dist/
+
+backend/src/main/resources/static/*
+!backend/src/main/resources/static/.gitkeep

@@ -24,7 +24,7 @@ El postulante ingresa un DNI de 8 dígitos. El backend consulta RENIEC mediante 
 
 ### RF02. Registro de inscripción en la convocatoria activa
 
-La ficha pública solicita DNI, nombres, apellidos, colegio, celular y programa de estudio. Solo se acepta un celular de 9 dígitos que empiece en 9. El registro se asocia a la convocatoria en estado `ACTIVA` y dentro de su rango de fechas. El estado inicial de la inscripción es `REGISTRADA`. Al finalizar se muestra una constancia digital imprimible con el emblema institucional y el código `CNA-######`.
+La ficha pública solicita DNI, nombres, apellidos, una institución educativa seleccionada del catálogo oficial ESCALE, celular y programa de estudio. Solo se acepta un celular de 9 dígitos que empiece en 9. El registro se asocia a la convocatoria en estado `ACTIVA` y dentro de su rango de fechas. El estado inicial de la inscripción es `REGISTRADA`. Al finalizar se muestra una constancia digital imprimible con el emblema institucional y el código `CNA-######`.
 
 ### RF03. Control de duplicados
 
@@ -32,11 +32,15 @@ Un postulante no puede tener más de una inscripción en la misma convocatoria. 
 
 ### RF04. Bandeja administrativa de inscripciones
 
-El personal autenticado puede listar, buscar y filtrar inscripciones por texto (DNI, nombres, apellidos o colegio), programa, convocatoria y estado. El ordenamiento solo acepta `fecha`, `estado`, `dni` y `apellidos`. Según el rol se puede ver el detalle, editar datos, anular o eliminar físicamente.
+El personal autenticado puede listar, buscar y filtrar inscripciones por texto (DNI, nombres, apellidos o institución educativa), programa, convocatoria y estado. El ordenamiento solo acepta `fecha`, `estado`, `dni` y `apellidos`. Según el rol se puede ver el detalle, editar datos, anular o eliminar físicamente.
 
 ### RF05. Catálogos y usuarios
 
 El administrador crea, edita y elimina programas de estudio, convocatorias y usuarios. Al activar una convocatoria, las demás pasan a `CERRADA`. No se puede dejar el sistema sin un administrador activo. Operador y consulta no ven estas pantallas.
+
+### RF07. Catálogo oficial de servicios educativos
+
+El sistema importa el Padrón de Servicios Educativos de ESCALE e incluye todos los servicios publicados: educación básica, Educación Básica Alternativa, Educación Básica Especial, educación técnico-productiva y educación superior no universitaria (pedagógica, artística y tecnológica). El buscador consulta por nombre, código modular, código de local, distrito o provincia y presenta coincidencias activas para selección. El backend guarda la referencia mediante `institucion_educativa_id`, no el texto ingresado.
 
 ### RF06. Dashboard y reportes
 
@@ -53,7 +57,7 @@ El dashboard muestra cuatro indicadores (Total Inscritos, Inscritos Hoy en hora 
 | RNF05 | SOLID | Capas desacopladas, mappers dedicados, Strategy de exportación, clientes intercambiables e inyección por constructor. |
 | RNF06 | Usabilidad | Interfaz en español, responsiva, con skeletons de carga, toasts, estados vacíos ilustrados y mensajes de error comprensibles. La ficha pública guía el proceso con un stepper de tres pasos que avanza solo, sello "Verificado RENIEC" y constancia imprimible. Paleta institucional azul marino y dorado; tipografías Outfit, Plus Jakarta Sans y JetBrains Mono con cifras tabulares. |
 | RNF09 | Zona horaria | La JVM fija `America/Lima` al arrancar, de modo que las fechas de inscripción y el indicador "Inscritos Hoy" no dependen de la zona del servidor (Azure usa UTC). |
-| RNF07 | Integridad | Integridad referencial en MySQL 8 y datos iniciales idempotentes. |
+| RNF07 | Integridad | Integridad referencial en MySQL 8, migraciones versionadas Flyway y datos iniciales idempotentes. |
 | RNF08 | Privacidad de secretos | URL y token de RENIEC solo por variables de entorno. `.env` permanece fuera de Git. |
 
 ## 5. Reglas de acceso

@@ -7,8 +7,8 @@
 3. En la ficha escriba su DNI en el campo grande. El contador `0/8` indica cuántos dígitos faltan.
 4. Al completar los 8 dígitos el sistema consulta RENIEC. Mientras tanto, los campos de nombres muestran una animación de carga.
 5. Si RENIEC responde, aparece el sello verde **Verificado RENIEC** y los nombres y apellidos quedan bloqueados (ícono de candado). El stepper marca los dos primeros pasos.
-6. Si la consulta falla, verá una alerta roja con el motivo. Revise el número o escriba sus nombres manualmente.
-7. Complete el colegio, el celular de WhatsApp (el prefijo `+51` ya está puesto; escriba 9 dígitos que empiecen con 9) y el programa. El selector indica cuántos programas hay disponibles.
+6. Si la consulta falla, verá una alerta roja con el motivo. Revise el DNI e inténtelo nuevamente; el registro público requiere validar la identidad.
+7. Busque la institución de procedencia por nombre, código modular o localidad. Escriba al menos dos caracteres y elija una coincidencia del catálogo oficial ESCALE. El catálogo incluye servicios de educación básica, técnico-productiva y superior no universitaria. Después complete el celular de WhatsApp (el prefijo `+51` ya está puesto; escriba 9 dígitos que empiecen con 9) y el programa. El selector indica cuántos programas hay disponibles.
 8. Pulse **Registrar inscripción**. Verá una animación de confeti y la constancia digital.
 9. En la constancia use **Imprimir constancia**: la impresión muestra solo el documento, con espacio para firma y sello. Conserve el código `CNA-######`.
 10. **Nueva inscripción** limpia la ficha y deja el cursor en el DNI para el siguiente postulante.
@@ -41,7 +41,7 @@ Las cuatro tarjetas muestran **Total Inscritos**, **Inscritos Hoy** (según la h
 3. Pulse los encabezados **Postulante**, **DNI**, **Estado** o **Fecha** para ordenar; un segundo clic invierte el orden.
 4. La tabla muestra código, iniciales del postulante, DNI, programa, estado con color y fecha. Al pie verá el rango mostrado, el total y la paginación.
 5. El ícono de ojo abre el **detalle**. Desde ahí puede ver la constancia o pasar a editar.
-6. Si su rol lo permite, el lápiz edita nombres, apellidos, colegio, celular, programa y estado (`REGISTRADA` o `VERIFICADA`). El DNI no cambia. Una ficha anulada no se edita.
+6. Si su rol lo permite, el lápiz edita nombres, apellidos, institución educativa (seleccionada del catálogo), celular, programa y estado (`REGISTRADA` o `VERIFICADA`). El DNI no cambia. Una ficha anulada no se edita.
 7. Anular pide confirmación y deja la ficha en `ANULADA`.
 8. Solo el administrador ve el ícono de eliminar (papelera), que borra el registro de forma definitiva tras confirmar.
 9. **Excel** (verde) y **PDF** (granate) descargan el reporte con los filtros activos. El PDF tiene cabecera azul marino con el escudo, la fecha y hora de emisión, la línea de filtros aplicados, filas alternadas y el total de registros en el pie de cada página.

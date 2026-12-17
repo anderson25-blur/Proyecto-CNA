@@ -6,6 +6,7 @@ import org.springframework.stereotype.Component;
 
 import pe.edu.aacd.cna.dto.response.InscripcionResponse;
 import pe.edu.aacd.cna.entity.Inscripcion;
+import pe.edu.aacd.cna.entity.Postulante;
 
 @Component
 public class InscripcionMapper {
@@ -13,16 +14,25 @@ public class InscripcionMapper {
     private static final DateTimeFormatter FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
     public InscripcionResponse toResponse(Inscripcion inscripcion) {
+        Postulante postulante = inscripcion.getPostulante();
+        String colegio = postulante.getInstitucionEducativa() != null
+                ? postulante.getInstitucionEducativa().getNombre()
+                : postulante.getColegio();
+        Long institucionId = postulante.getInstitucionEducativa() != null
+                ? postulante.getInstitucionEducativa().getId()
+                : null;
+
         return new InscripcionResponse(
                 inscripcion.getId(),
                 codigo(inscripcion.getId()),
                 inscripcion.getFecha().format(FECHA),
                 inscripcion.getEstado().name(),
-                inscripcion.getPostulante().getDni(),
-                inscripcion.getPostulante().getNombres(),
-                inscripcion.getPostulante().getApellidos(),
-                inscripcion.getPostulante().getColegio(),
-                inscripcion.getPostulante().getCelular(),
+                postulante.getDni(),
+                postulante.getNombres(),
+                postulante.getApellidos(),
+                colegio,
+                institucionId,
+                postulante.getCelular(),
                 inscripcion.getPrograma().getId(),
                 inscripcion.getPrograma().getNombre(),
                 inscripcion.getConvocatoria().getId(),

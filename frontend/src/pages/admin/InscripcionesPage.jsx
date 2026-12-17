@@ -17,6 +17,7 @@ import {
 import { toast } from 'sonner';
 import ConfirmModal from '../../components/common/ConfirmModal';
 import ConstanciaModal from '../../components/common/ConstanciaModal';
+import InstitutionAutocomplete from '../../components/common/InstitutionAutocomplete';
 import EmptyState from '../../components/common/EmptyState';
 import { ExcelIcon, PdfIcon } from '../../components/common/Icons';
 import Modal from '../../components/common/Modal';
@@ -33,7 +34,7 @@ import { cn } from '../../utils/cn';
 import { avatarTone, iniciales } from '../../utils/format';
 
 const PAGE_SIZE = 10;
-const VACIO = { nombres: '', apellidos: '', colegio: '', celular: '', programaId: '', estado: 'REGISTRADA' };
+const VACIO = { nombres: '', apellidos: '', institucionEducativaId: '', celular: '', programaId: '', estado: 'REGISTRADA' };
 const COLUMNAS = [
   { key: 'apellidos', label: 'Postulante', sortable: true },
   { key: 'dni', label: 'DNI', sortable: true },
@@ -60,6 +61,7 @@ export default function InscripcionesPage() {
   const [constancia, setConstancia] = useState(null);
   const [editar, setEditar] = useState(null);
   const [form, setForm] = useState(VACIO);
+  const [institucionSeleccionada, setInstitucionSeleccionada] = useState(null);
   const [confirmar, setConfirmar] = useState(null);
   const [ocupado, setOcupado] = useState(false);
   const [exportando, setExportando] = useState(null);
@@ -111,10 +113,13 @@ export default function InscripcionesPage() {
   function abrirEdicion(item) {
     setDetalle(null);
     setEditar(item);
+    setInstitucionSeleccionada(item.institucionEducativaId
+      ? { id: item.institucionEducativaId, nombre: item.colegio }
+      : null);
     setForm({
       nombres: item.nombres,
       apellidos: item.apellidos,
-      colegio: item.colegio,
+      institucionEducativaId: item.institucionEducativaId ? String(item.institucionEducativaId) : '',
       celular: item.celular,
       programaId: String(item.programaId),
       estado: item.estado === 'ANULADA' ? 'REGISTRADA' : item.estado,
@@ -124,13 +129,17 @@ export default function InscripcionesPage() {
   async function guardar(event) {
     event.preventDefault();
     const errorCelular = mensajeCelular(form.celular);
+    if (!institucionSeleccionada || !form.institucionEducativaId) {
+      toast.error('Selecciona una institución educativa del catálogo.');
+      return;
+    }
     if (errorCelular) {
       toast.error(errorCelular);
       return;
     }
     setOcupado(true);
     try {
-      await api.actualizar(editar.id, { ...form, programaId: Number(form.programaId) });
+      await api.actualizar(editar.id, { ...form, institucionEducativaId: Number(form.institucionEducativaId), programaId: Number(form.programaId) });
       toast.success(`Inscripción ${editar.codigo} actualizada.`);
       setEditar(null);
       cargar();
@@ -376,7 +385,21 @@ export default function InscripcionesPage() {
         <form onSubmit={guardar} className="grid gap-4 sm:grid-cols-2">
           <label><span className="label">Nombres</span><input className="select" value={form.nombres} onChange={(e) => setForm({ ...form, nombres: e.target.value })} required maxLength={120} /></label>
           <label><span className="label">Apellidos</span><input className="select" value={form.apellidos} onChange={(e) => setForm({ ...form, apellidos: e.target.value })} required maxLength={120} /></label>
-          <label className="sm:col-span-2"><span className="label">Colegio de procedencia</span><input className="select" value={form.colegio} onChange={(e) => setForm({ ...form, colegio: e.target.value })} required maxLength={180} /></label>
+          <div className="sm:col-span-2">
+            <InstitutionAutocomplete
+              key={editar?.id ?? 'nueva-edicion'}
+              selectedInstitution={institucionSeleccionada}
+              onSelect={(item) => {
+                setInstitucionSeleccionada(item);
+                setForm((current) => ({
+                  ...current,
+                  institucionEducativaId: item ? String(item.id) : '',
+                }));
+              }}
+              required
+              id="institucion-educativa-edicion"
+            />
+          </div>
           <label>
             <span className="label">Celular</span>
             <input className="select font-mono num" inputMode="numeric" maxLength={9} value={form.celular} onChange={(e) => setForm({ ...form, celular: e.target.value.replace(/\D/g, '').slice(0, 9) })} required aria-invalid={Boolean(mensajeCelular(form.celular) && form.celular.length === 9)} />

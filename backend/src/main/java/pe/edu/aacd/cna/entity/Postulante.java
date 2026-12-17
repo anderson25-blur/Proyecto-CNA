@@ -2,9 +2,12 @@ package pe.edu.aacd.cna.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
@@ -24,8 +27,14 @@ public class Postulante {
     @Column(nullable = false, length = 120)
     private String apellidos;
 
+    // Se conserva para compatibilidad con los registros históricos.
+    // En nuevas inscripciones se sincroniza con la institución seleccionada.
     @Column(nullable = false, length = 180)
     private String colegio;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "institucion_educativa_id")
+    private InstitucionEducativa institucionEducativa;
 
     @Column(nullable = false, length = 9)
     private String celular;
@@ -68,6 +77,14 @@ public class Postulante {
 
     public void setColegio(String colegio) {
         this.colegio = colegio;
+    }
+
+    public InstitucionEducativa getInstitucionEducativa() {
+        return institucionEducativa;
+    }
+
+    public void setInstitucionEducativa(InstitucionEducativa institucionEducativa) {
+        this.institucionEducativa = institucionEducativa;
     }
 
     public String getCelular() {

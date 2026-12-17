@@ -1,4 +1,18 @@
 classDiagram
+  class InstitucionEducativa {
+    +Long id
+    +String codigoModular
+    +String anexo
+    +String codigoLocal
+    +String codigoInstitucion
+    +String nombre
+    +String nivelModalidad
+    +String tipoGestion
+    +String departamento
+    +String provincia
+    +String distrito
+    +boolean activo
+  }
   class Postulante {
     +Long id
     +String dni
@@ -6,6 +20,7 @@ classDiagram
     +String apellidos
     +String colegio
     +String celular
+    +InstitucionEducativa institucionEducativa
   }
   class ProgramaEstudio {
     +Long id
@@ -31,6 +46,10 @@ classDiagram
     +String password
     +RolUsuario rol
     +boolean estado
+  }
+  class InstitucionEducativaService {
+    <<interface>>
+    +buscarActivas(termino)
   }
   class InscripcionPublicaService {
     <<interface>>
@@ -66,9 +85,12 @@ classDiagram
     +obtener(formato)
   }
 
+  Postulante --> InstitucionEducativa
   Inscripcion --> Postulante
   Inscripcion --> ProgramaEstudio
   Inscripcion --> Convocatoria
+  InstitucionEducativaService ..> InstitucionEducativa
+  InscripcionPublicaService ..> InstitucionEducativa
   InscripcionPublicaService ..> Inscripcion
   InscripcionAdminService ..> Inscripcion
   DecolectaReniecClient ..|> IdentityProviderClient

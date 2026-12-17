@@ -17,7 +17,7 @@ public record InscripcionPublicaRequest(
         @NotBlank(message = "Los apellidos son obligatorios")
         @Size(max = 120, message = "Los apellidos no pueden superar 120 caracteres")
         String apellidos,
-        @NotNull(message = "Debe seleccionar un colegio de procedencia")
+        @NotNull(message = "Debe seleccionar una institución educativa del catálogo")
         Long institucionEducativaId,
         @NotBlank(message = "El celular es obligatorio")
         @Pattern(regexp = CelularPeruano.PATRON, message = CelularPeruano.MENSAJE)

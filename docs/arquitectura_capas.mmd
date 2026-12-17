@@ -1,8 +1,10 @@
 flowchart TB
   subgraph cliente [Presentación]
     react[React 18 + Vite + Tailwind]
+    autocomplete[Buscador de servicios educativos ESCALE]
     router[React Router y RoleRoute]
     react --> router
+    react --> autocomplete
   end
 
   subgraph aplicacion [Aplicación]
@@ -16,7 +18,9 @@ flowchart TB
   subgraph infraestructura [Infraestructura]
     security[JWT + BCrypt + PreAuthorize]
     repos[Repositorios y Specification]
+    migrations[Flyway V1 y V2]
     reniec[DecolectaReniecClient]
+    importador[Importador del ZIP ESCALE]
     export[Strategy Excel y PDF]
     errors[GlobalExceptionHandler]
   end
@@ -26,10 +30,13 @@ flowchart TB
   end
 
   router -->|Axios /api| controllers
+  autocomplete -->|GET /api/public/instituciones| controllers
   controllers --> security
   services --> repos
   services --> reniec
   services --> export
   repos --> mysql
+  migrations --> mysql
+  importador -->|SQL idempotente| mysql
   reniec --> decolecta[API RENIEC Decolecta]
   controllers --> errors

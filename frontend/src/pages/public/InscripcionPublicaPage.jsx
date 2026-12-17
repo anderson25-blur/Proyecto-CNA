@@ -24,6 +24,7 @@ import {
 import { toast } from 'sonner';
 import InstitutionalLogo from '../../components/common/InstitutionalLogo';
 import ConstanciaModal from '../../components/common/ConstanciaModal';
+import InstitutionAutocomplete from '../../components/common/InstitutionAutocomplete';
 import { VerifiedSeal, WhatsAppIcon } from '../../components/common/Icons';
 import { errorMessage } from '../../services/apiClient';
 import * as publicApi from '../../services/publicInscripcionService';
@@ -43,7 +44,7 @@ const PASOS = [
   { titulo: 'Elige tu programa', texto: 'Completa la ficha y regístrate.' },
 ];
 
-const inicial = { dni: '', nombres: '', apellidos: '', colegio: '', celular: '', programaId: '' };
+const inicial = { dni: '', nombres: '', apellidos: '', institucionEducativaId: '', celular: '', programaId: '' };
 
 function lanzarConfetti() {
   const colors = ['#D97706', '#F59E0B', '#1D4ED8', '#0B1F3A', '#FEF3C7'];
@@ -61,6 +62,7 @@ export default function InscripcionPublicaPage() {
   const [mensajeIdentidad, setMensajeIdentidad] = useState('');
   const [enviando, setEnviando] = useState(false);
   const [constancia, setConstancia] = useState(null);
+  const [institucionSeleccionada, setInstitucionSeleccionada] = useState(null);
   const dniRef = useRef(null);
 
   useEffect(() => {
@@ -111,6 +113,7 @@ export default function InscripcionPublicaPage() {
   function nuevaInscripcion() {
     setConstancia(null);
     setForm(inicial);
+    setInstitucionSeleccionada(null);
     setConsulta('idle');
     setTimeout(() => dniRef.current?.focus(), 150);
   }
@@ -118,13 +121,25 @@ export default function InscripcionPublicaPage() {
   async function onSubmit(event) {
     event.preventDefault();
     const errorCelular = mensajeCelular(form.celular);
+    if (!institucionSeleccionada || !form.institucionEducativaId) {
+      toast.error('Selecciona una institución educativa de los resultados del catálogo.');
+      return;
+    }
+    if (consulta !== 'ok') {
+      toast.error('Primero debes validar tu identidad mediante la consulta de DNI.');
+      return;
+    }
     if (errorCelular) {
       toast.error(errorCelular);
       return;
     }
     setEnviando(true);
     try {
-      const creada = await publicApi.registrar({ ...form, programaId: Number(form.programaId) });
+      const creada = await publicApi.registrar({
+        ...form,
+        institucionEducativaId: Number(form.institucionEducativaId),
+        programaId: Number(form.programaId),
+      });
       setConstancia(creada);
       lanzarConfetti();
       toast.success(`Inscripción ${creada.codigo} registrada.`);
@@ -329,13 +344,17 @@ export default function InscripcionPublicaPage() {
               <NameField label="Apellidos" value={form.apellidos} loading={consulta === 'loading'} locked={bloqueado} onChange={(v) => setCampo('apellidos', v)} />
             </div>
 
-            <label className="mt-4 block">
-              <span className="label">Colegio de procedencia</span>
-              <div className="relative">
-                <School className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
-                <input className="field" placeholder="Nombre de tu institución educativa" value={form.colegio} onChange={(e) => setCampo('colegio', e.target.value)} required maxLength={180} />
-              </div>
-            </label>
+            <div className="mt-4">
+              <InstitutionAutocomplete
+                selectedInstitution={institucionSeleccionada}
+                onSelect={(item) => {
+                  setInstitucionSeleccionada(item);
+                  setCampo('institucionEducativaId', item ? String(item.id) : '');
+                }}
+                required
+                id="institucion-educativa-postulante"
+              />
+            </div>
 
             <label className="mt-4 block">
               <span className="label">Celular (WhatsApp)</span>
@@ -383,7 +402,7 @@ export default function InscripcionPublicaPage() {
               whileTap={{ scale: 0.98 }}
               className="btn-gold mt-6 w-full !py-3.5 text-base"
               type="submit"
-              disabled={enviando || sinConvocatoria}
+              disabled={enviando || sinConvocatoria || !institucionSeleccionada || consulta !== 'ok'}
             >
               {enviando ? <Loader2 className="animate-spin" size={19} /> : <BadgeCheck size={19} />}
               {enviando ? 'Registrando…' : 'Registrar inscripción'}

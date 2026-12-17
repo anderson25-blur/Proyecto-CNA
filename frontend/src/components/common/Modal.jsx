@@ -48,14 +48,14 @@ export default function Modal({
             onMouseDown={(event) => event.stopPropagation()}
           >
             {title ? (
-              <div className="flex items-start gap-3 border-b border-line px-6 py-4">
+              <div className="flex items-start gap-3 border-b border-line bg-gradient-to-r from-slate-50 to-white px-6 py-5">
                 {Icon ? (
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-navy/5 text-navy">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-teal-100">
                     <Icon size={18} />
                   </span>
                 ) : null}
                 <div className="min-w-0 flex-1">
-                  <h3 className="font-display text-lg font-semibold text-navy">{title}</h3>
+                  <h3 className="font-display text-lg font-extrabold tracking-tight text-navy">{title}</h3>
                   {subtitle ? <p className="text-sm text-slate-500">{subtitle}</p> : null}
                 </div>
                 {closable ? (
@@ -65,8 +65,8 @@ export default function Modal({
                 ) : null}
               </div>
             ) : null}
-            <div className="px-6 py-5">{children}</div>
-            {footer ? <div className="flex justify-end gap-2 border-t border-line bg-mist px-6 py-4">{footer}</div> : null}
+            <div className="px-6 py-6">{children}</div>
+            {footer ? <div className="flex justify-end gap-2 border-t border-line bg-slate-50/80 px-6 py-4">{footer}</div> : null}
           </motion.div>
         </motion.div>
       ) : null}

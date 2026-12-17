@@ -62,6 +62,7 @@ export default function InscripcionPublicaPage() {
   const [enviando, setEnviando] = useState(false);
   const [constancia, setConstancia] = useState(null);
   const [institucionSeleccionada, setInstitucionSeleccionada] = useState(null);
+  const [reinicioInstitucion, setReinicioInstitucion] = useState(0);
   const dniRef = useRef(null);
 
   useEffect(() => {
@@ -113,6 +114,7 @@ export default function InscripcionPublicaPage() {
     setConstancia(null);
     setForm(inicial);
     setInstitucionSeleccionada(null);
+    setReinicioInstitucion((current) => current + 1);
     setConsulta('idle');
     setTimeout(() => dniRef.current?.focus(), 150);
   }
@@ -331,7 +333,7 @@ export default function InscripcionPublicaPage() {
                     <AlertCircle size={18} className="mt-0.5 shrink-0" />
                     <div>
                       <p className="font-semibold">No pudimos validar este DNI</p>
-                      <p className="text-red-700/90">{mensajeIdentidad} Revisa el número o completa tus nombres manualmente.</p>
+                      <p className="text-red-700/90">{mensajeIdentidad} Revisa el DNI e inténtalo nuevamente. Para registrar la ficha es necesario validar la identidad.</p>
                     </div>
                   </div>
                 </motion.div>
@@ -345,6 +347,7 @@ export default function InscripcionPublicaPage() {
 
             <div className="mt-4">
               <InstitutionAutocomplete
+                key={reinicioInstitucion}
                 selectedInstitution={institucionSeleccionada}
                 onSelect={(item) => {
                   setInstitucionSeleccionada(item);

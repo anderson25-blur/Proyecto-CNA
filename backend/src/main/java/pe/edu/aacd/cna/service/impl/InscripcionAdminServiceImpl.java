@@ -21,6 +21,7 @@ import pe.edu.aacd.cna.dto.response.InscripcionResponse;
 import pe.edu.aacd.cna.dto.response.PageResponse;
 import pe.edu.aacd.cna.entity.Convocatoria;
 import pe.edu.aacd.cna.entity.Inscripcion;
+import pe.edu.aacd.cna.entity.InstitucionEducativa;
 import pe.edu.aacd.cna.entity.Postulante;
 import pe.edu.aacd.cna.entity.ProgramaEstudio;
 import pe.edu.aacd.cna.entity.enums.EstadoConvocatoria;
@@ -35,6 +36,7 @@ import pe.edu.aacd.cna.export.ReporteMetadata;
 import pe.edu.aacd.cna.mapper.InscripcionMapper;
 import pe.edu.aacd.cna.repository.ConvocatoriaRepository;
 import pe.edu.aacd.cna.repository.InscripcionRepository;
+import pe.edu.aacd.cna.repository.InstitucionEducativaRepository;
 import pe.edu.aacd.cna.repository.ProgramaEstudioRepository;
 import pe.edu.aacd.cna.repository.specification.InscripcionSpecification;
 import pe.edu.aacd.cna.service.InscripcionAdminService;
@@ -49,6 +51,7 @@ public class InscripcionAdminServiceImpl implements InscripcionAdminService {
     private final InscripcionRepository inscripcionRepository;
     private final ProgramaEstudioRepository programaEstudioRepository;
     private final ConvocatoriaRepository convocatoriaRepository;
+    private final InstitucionEducativaRepository institucionRepository;
     private final InscripcionMapper inscripcionMapper;
     private final ReporteExportFactory reporteExportFactory;
 
@@ -56,12 +59,14 @@ public class InscripcionAdminServiceImpl implements InscripcionAdminService {
             InscripcionRepository inscripcionRepository,
             ProgramaEstudioRepository programaEstudioRepository,
             ConvocatoriaRepository convocatoriaRepository,
+            InstitucionEducativaRepository institucionRepository,
             InscripcionMapper inscripcionMapper,
             ReporteExportFactory reporteExportFactory
     ) {
         this.inscripcionRepository = inscripcionRepository;
         this.programaEstudioRepository = programaEstudioRepository;
         this.convocatoriaRepository = convocatoriaRepository;
+        this.institucionRepository = institucionRepository;
         this.inscripcionMapper = inscripcionMapper;
         this.reporteExportFactory = reporteExportFactory;
     }
@@ -159,10 +164,17 @@ public class InscripcionAdminServiceImpl implements InscripcionAdminService {
         if (!programa.isEstado() && !programa.getId().equals(inscripcion.getPrograma().getId())) {
             throw new BusinessRuleException("El programa de estudio seleccionado no está disponible.");
         }
+        InstitucionEducativa institucion = institucionRepository.findById(request.institucionEducativaId())
+                .orElseThrow(() -> new ResourceNotFoundException("La institución educativa seleccionada no existe."));
+        if (!institucion.isActivo()) {
+            throw new BusinessRuleException("La institución educativa seleccionada no está activa en el padrón.");
+        }
+
         Postulante postulante = inscripcion.getPostulante();
         postulante.setNombres(request.nombres().trim());
         postulante.setApellidos(request.apellidos().trim());
-        postulante.setColegio(request.colegio().trim());
+        postulante.setInstitucionEducativa(institucion);
+        postulante.setColegio(institucion.getNombre());
         postulante.setCelular(request.celular());
         inscripcion.setPrograma(programa);
         inscripcion.setEstado(request.estado());

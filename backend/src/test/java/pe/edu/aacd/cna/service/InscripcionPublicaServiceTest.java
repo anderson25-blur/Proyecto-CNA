@@ -20,6 +20,7 @@ import pe.edu.aacd.cna.dto.request.InscripcionPublicaRequest;
 import pe.edu.aacd.cna.dto.response.InscripcionResponse;
 import pe.edu.aacd.cna.entity.Convocatoria;
 import pe.edu.aacd.cna.entity.Inscripcion;
+import pe.edu.aacd.cna.entity.InstitucionEducativa;
 import pe.edu.aacd.cna.entity.Postulante;
 import pe.edu.aacd.cna.entity.ProgramaEstudio;
 import pe.edu.aacd.cna.entity.enums.EstadoConvocatoria;
@@ -29,6 +30,7 @@ import pe.edu.aacd.cna.exception.DuplicateResourceException;
 import pe.edu.aacd.cna.mapper.InscripcionMapper;
 import pe.edu.aacd.cna.repository.ConvocatoriaRepository;
 import pe.edu.aacd.cna.repository.InscripcionRepository;
+import pe.edu.aacd.cna.repository.InstitucionEducativaRepository;
 import pe.edu.aacd.cna.repository.PostulanteRepository;
 import pe.edu.aacd.cna.repository.ProgramaEstudioRepository;
 import pe.edu.aacd.cna.repository.specification.InscripcionSpecification;
@@ -45,6 +47,8 @@ class InscripcionPublicaServiceTest {
     private ConvocatoriaRepository convocatoriaRepository;
     @Mock
     private InscripcionRepository inscripcionRepository;
+    @Mock
+    private InstitucionEducativaRepository institucionRepository;
 
     private InscripcionPublicaService service;
 
@@ -55,15 +59,17 @@ class InscripcionPublicaServiceTest {
                 programaEstudioRepository,
                 convocatoriaRepository,
                 inscripcionRepository,
+                institucionRepository,
                 new InscripcionMapper()
         );
     }
 
     @Test
-    void registraInscripcionCuandoLaConvocatoriaYElProgramaEstanVigentes() {
+    void registraInscripcionCuandoLaConvocatoriaYLosCatalogosEstanVigentes() {
         when(convocatoriaRepository.findFirstByEstadoOrderByFechaInicioDesc(EstadoConvocatoria.ACTIVA))
                 .thenReturn(Optional.of(convocatoriaVigente()));
         when(programaEstudioRepository.findById(3L)).thenReturn(Optional.of(programaActivo()));
+        when(institucionRepository.findById(20L)).thenReturn(Optional.of(institucionActiva()));
         when(postulanteRepository.findByDni("45678912")).thenReturn(Optional.empty());
         when(postulanteRepository.save(any(Postulante.class))).thenAnswer(invocation -> {
             Postulante postulante = invocation.getArgument(0);
@@ -83,12 +89,14 @@ class InscripcionPublicaServiceTest {
         assertEquals(EstadoInscripcion.REGISTRADA.name(), response.estado());
         assertEquals("Computación e Informática", response.programa());
         assertEquals("CNA 2026-I", response.convocatoria());
+        assertEquals("I.E. Santa Isabel", response.colegio());
+        assertEquals(20L, response.institucionEducativaId());
     }
 
     @Test
     void rechazaCelularRepetitivo() {
         InscripcionPublicaRequest solicitud = new InscripcionPublicaRequest(
-                "45678912", "Ana Lucía", "Quispe Rojas", "I.E. Santa Isabel", "999999999", 3L
+                "45678912", "Ana Lucía", "Quispe Rojas", 20L, "999999999", 3L
         );
 
         BusinessRuleException ex = assertThrows(BusinessRuleException.class, () -> service.registrar(solicitud));
@@ -109,6 +117,7 @@ class InscripcionPublicaServiceTest {
         when(convocatoriaRepository.findFirstByEstadoOrderByFechaInicioDesc(EstadoConvocatoria.ACTIVA))
                 .thenReturn(Optional.of(convocatoriaVigente()));
         when(programaEstudioRepository.findById(3L)).thenReturn(Optional.of(programaActivo()));
+        when(institucionRepository.findById(20L)).thenReturn(Optional.of(institucionActiva()));
         when(postulanteRepository.findByDni("45678912")).thenReturn(Optional.of(postulante));
         when(inscripcionRepository.existsByPostulanteIdAndConvocatoriaId(15L, 1L)).thenReturn(true);
 
@@ -134,6 +143,20 @@ class InscripcionPublicaServiceTest {
 
         BusinessRuleException ex = assertThrows(BusinessRuleException.class, () -> service.registrar(solicitud()));
         assertEquals("El programa de estudio seleccionado no está disponible.", ex.getMessage());
+    }
+
+    @Test
+    void rechazaInstitucionEducativaInactiva() {
+        InstitucionEducativa institucion = institucionActiva();
+        institucion.setActivo(false);
+        when(convocatoriaRepository.findFirstByEstadoOrderByFechaInicioDesc(EstadoConvocatoria.ACTIVA))
+                .thenReturn(Optional.of(convocatoriaVigente()));
+        when(programaEstudioRepository.findById(3L)).thenReturn(Optional.of(programaActivo()));
+        when(institucionRepository.findById(20L)).thenReturn(Optional.of(institucion));
+
+        BusinessRuleException ex = assertThrows(BusinessRuleException.class, () -> service.registrar(solicitud()));
+        assertEquals("La institución educativa seleccionada no está activa en el padrón.", ex.getMessage());
+        verify(postulanteRepository, never()).save(any());
     }
 
     @Test
@@ -168,7 +191,7 @@ class InscripcionPublicaServiceTest {
                 "45678912",
                 "Ana Lucía",
                 "Quispe Rojas",
-                "I.E. Santa Isabel",
+                20L,
                 "956412378",
                 3L
         );
@@ -190,5 +213,16 @@ class InscripcionPublicaServiceTest {
         programa.setNombre("Computación e Informática");
         programa.setEstado(true);
         return programa;
+    }
+
+    private InstitucionEducativa institucionActiva() {
+        InstitucionEducativa institucion = new InstitucionEducativa();
+        institucion.setId(20L);
+        institucion.setCodigoModular("0123456");
+        institucion.setAnexo("0");
+        institucion.setCodigoLocal("000123");
+        institucion.setNombre("I.E. Santa Isabel");
+        institucion.setActivo(true);
+        return institucion;
     }
 }

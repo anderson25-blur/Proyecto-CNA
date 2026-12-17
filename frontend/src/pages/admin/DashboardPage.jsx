@@ -58,7 +58,7 @@ export default function DashboardPage() {
   const dona = data.porEstado.map((item) => ({ ...item, nombre: ESTADO_LABEL[item.estado] || item.estado }));
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 page-enter">
       <PageHeader
         eyebrow="Resumen general"
         title="Dashboard"
@@ -83,7 +83,7 @@ export default function DashboardPage() {
       </div>
 
       <div className="grid gap-4 xl:grid-cols-5">
-        <motion.article initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }} className="card p-5 xl:col-span-3">
+        <motion.article initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }} className="card p-6 xl:col-span-3">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="font-display text-lg font-bold text-navy">Inscritos por programa</h2>
@@ -96,8 +96,8 @@ export default function DashboardPage() {
                 <BarChart data={data.porPrograma} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
                   <defs>
                     <linearGradient id="barNavy" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#1D4ED8" />
-                      <stop offset="100%" stopColor="#0B1F3A" />
+                      <stop offset="0%" stopColor="#2563EB" />
+                      <stop offset="100%" stopColor="#102A43" />
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="4 4" stroke="#E2E8F0" vertical={false} />
@@ -111,7 +111,7 @@ export default function DashboardPage() {
           </div>
         </motion.article>
 
-        <motion.article initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="card p-5 xl:col-span-2">
+        <motion.article initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="card p-6 xl:col-span-2">
           <h2 className="font-display text-lg font-bold text-navy">Estado de inscripción</h2>
           <p className="text-xs text-slate-500">Distribución de fichas por estado</p>
           <div className="relative mt-2 h-56">
@@ -122,7 +122,7 @@ export default function DashboardPage() {
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
                     <Pie data={dona} dataKey="total" nameKey="nombre" innerRadius={62} outerRadius={90} paddingAngle={3} stroke="none">
-                      {dona.map((item) => <Cell key={item.estado} fill={ESTADO_CHART[item.estado] || '#1D4ED8'} />)}
+                      {dona.map((item) => <Cell key={item.estado} fill={ESTADO_CHART[item.estado] || '#2563EB'} />)}
                     </Pie>
                     <Tooltip content={<ChartTooltip />} />
                   </PieChart>

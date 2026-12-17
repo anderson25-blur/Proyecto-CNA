@@ -25,7 +25,7 @@ export default function ConvocatoriasPage() {
   const { form, setForm } = crud;
 
   return (
-    <div className="space-y-5">
+    <div className="page-enter space-y-6">
       <PageHeader
         eyebrow="Calendario de admisión"
         title="Convocatorias"
@@ -38,19 +38,19 @@ export default function ConvocatoriasPage() {
         rows={crud.items}
         empty={{ title: 'Sin convocatorias', message: 'Crea la primera convocatoria para abrir inscripciones.' }}
         renderRow={(item) => (
-          <tr key={item.id} className="transition hover:bg-mist/70">
-            <td className="px-4 py-3">
+          <tr key={item.id} className="transition-colors duration-150 hover:bg-slate-50/90">
+            <td className="px-5 py-4">
               <div className="flex items-center gap-3">
                 <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${item.estado === 'ACTIVA' ? 'bg-gold-pale text-gold' : 'bg-slate-100 text-slate-400'}`}><Megaphone size={18} /></span>
                 <span className="font-semibold text-navy">{item.nombre}</span>
               </div>
             </td>
-            <td className="px-4 py-3">
+            <td className="px-5 py-4">
               <p className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-600 num"><CalendarRange size={14} className="text-slate-400" /> {fechaCorta(item.fechaInicio)} → {fechaCorta(item.fechaFin)}</p>
               <p className="text-[11px] text-slate-400">{duracion(item.fechaInicio, item.fechaFin)}</p>
             </td>
-            <td className="px-4 py-3"><StatusBadge value={item.estado} /></td>
-            <td className="px-4 py-3">
+            <td className="px-5 py-4"><StatusBadge value={item.estado} /></td>
+            <td className="px-5 py-4">
               <div className="flex justify-end gap-0.5">
                 <Tooltip label="Editar"><button type="button" className="icon-btn" aria-label="Editar" onClick={() => setForm({ ...item })}><Pencil size={16} /></button></Tooltip>
                 <Tooltip label="Eliminar"><button type="button" className="icon-btn hover:!bg-red-50 hover:!text-red-600" aria-label="Eliminar" onClick={() => crud.setBorrar(item)}><Trash2 size={16} /></button></Tooltip>
@@ -69,10 +69,10 @@ export default function ConvocatoriasPage() {
       >
         {form ? (
           <form onSubmit={crud.guardar} className="space-y-4">
-            <label className="block"><span className="label">Nombre</span><input className="select" placeholder="CNA 2026-II" value={form.nombre} onChange={(e) => setForm({ ...form, nombre: e.target.value })} required maxLength={120} /></label>
+            <label className="block"><span className="label">Nombre</span><input className="field" placeholder="CNA 2026-II" value={form.nombre} onChange={(e) => setForm({ ...form, nombre: e.target.value })} required maxLength={120} /></label>
             <div className="grid gap-4 sm:grid-cols-2">
-              <label><span className="label">Fecha de inicio</span><input type="date" className="select font-mono num" value={form.fechaInicio} onChange={(e) => setForm({ ...form, fechaInicio: e.target.value })} required /></label>
-              <label><span className="label">Fecha de fin</span><input type="date" className="select font-mono num" min={form.fechaInicio || undefined} value={form.fechaFin} onChange={(e) => setForm({ ...form, fechaFin: e.target.value })} required /></label>
+              <label><span className="label">Fecha de inicio</span><input type="date" className="field font-mono num" value={form.fechaInicio} onChange={(e) => setForm({ ...form, fechaInicio: e.target.value })} required /></label>
+              <label><span className="label">Fecha de fin</span><input type="date" className="field font-mono num" min={form.fechaInicio || undefined} value={form.fechaFin} onChange={(e) => setForm({ ...form, fechaFin: e.target.value })} required /></label>
             </div>
             {duracion(form.fechaInicio, form.fechaFin) ? <p className="text-xs text-slate-500">Duración: <span className="font-mono num">{duracion(form.fechaInicio, form.fechaFin)}</span></p> : null}
             <Switch

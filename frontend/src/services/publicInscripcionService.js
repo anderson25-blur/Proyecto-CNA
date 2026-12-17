@@ -10,6 +10,11 @@ export async function listarProgramas() {
   return data;
 }
 
+export async function buscarInstituciones(termino) {
+  const { data } = await apiClient.get('/api/public/instituciones', { params: { termino } });
+  return data;
+}
+
 export async function obtenerConvocatoria() {
   const { data } = await apiClient.get('/api/public/convocatoria');
   return data;

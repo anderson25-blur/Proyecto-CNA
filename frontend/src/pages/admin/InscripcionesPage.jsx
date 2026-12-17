@@ -204,7 +204,7 @@ export default function InscripcionesPage() {
         ) : null}
       />
 
-      <div className="card p-4">
+      <div className="rounded-2xl border border-line bg-white p-4 shadow-[0_8px_28px_rgba(15,35,55,0.04)] sm:p-5">
         <div className="grid gap-3 lg:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))_auto]">
           <div className="relative">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
@@ -237,12 +237,12 @@ export default function InscripcionesPage() {
         </div>
       </div>
 
-      <div className="card overflow-hidden">
+      <div className="overflow-hidden rounded-2xl border border-line bg-white shadow-[0_8px_28px_rgba(15,35,55,0.045)]">
         <div className="overflow-x-auto">
           <table className="min-w-full text-left text-sm">
-            <thead className="border-b border-line bg-mist text-[11px] uppercase tracking-wider text-slate-500">
+            <thead className="border-b border-line bg-slate-50/90 text-[10px] uppercase tracking-[0.13em] text-slate-500">
               <tr>
-                <th className="px-4 py-3 font-semibold">Código</th>
+                <th className="whitespace-nowrap px-5 py-4 font-bold">Código</th>
                 {COLUMNAS.map((col) => (
                   <th key={col.key} className="px-4 py-3 font-semibold">
                     {col.sortable ? (
@@ -253,16 +253,16 @@ export default function InscripcionesPage() {
                     ) : col.label}
                   </th>
                 ))}
-                <th className="px-4 py-3 text-right font-semibold">Acciones</th>
+                <th className="whitespace-nowrap px-5 py-4 text-right font-bold">Acciones</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-line">
+            <tbody className="divide-y divide-slate-100">
               {loading ? (
                 Array.from({ length: 6 }).map((_, i) => (
                   <tr key={i}>
-                    <td className="px-4 py-3"><div className="skeleton h-4 w-20" /></td>
-                    <td className="px-4 py-3"><div className="flex items-center gap-3"><div className="skeleton h-9 w-9 rounded-xl" /><div className="skeleton h-4 w-40" /></div></td>
-                    <td className="px-4 py-3"><div className="skeleton h-4 w-20" /></td>
+                    <td className="px-5 py-4"><div className="skeleton h-4 w-20" /></td>
+                    <td className="px-5 py-4"><div className="flex items-center gap-3"><div className="skeleton h-9 w-9 rounded-xl" /><div className="skeleton h-4 w-40" /></div></td>
+                    <td className="px-5 py-4"><div className="skeleton h-4 w-20" /></td>
                     <td className="px-4 py-3"><div className="skeleton h-4 w-36" /></td>
                     <td className="px-4 py-3"><div className="skeleton h-6 w-20 rounded-full" /></td>
                     <td className="px-4 py-3"><div className="skeleton h-4 w-28" /></td>
@@ -270,8 +270,8 @@ export default function InscripcionesPage() {
                   </tr>
                 ))
               ) : data?.content?.length ? data.content.map((item) => (
-                <tr key={item.id} className="transition hover:bg-mist/70">
-                  <td className="whitespace-nowrap px-4 py-3 font-mono text-xs font-semibold text-navy-royal num">{item.codigo}</td>
+                <tr key={item.id} className="transition-colors duration-150 hover:bg-slate-50/90">
+                  <td className="whitespace-nowrap px-5 py-4 font-mono text-xs font-bold text-teal-700 num">{item.codigo}</td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
                       <span className={cn('grid h-9 w-9 shrink-0 place-items-center rounded-xl font-display text-xs font-bold', avatarTone(item.dni))}>
@@ -283,10 +283,10 @@ export default function InscripcionesPage() {
                       </div>
                     </div>
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3 font-mono text-slate-700 num">{item.dni}</td>
-                  <td className="max-w-[170px] truncate px-4 py-3 text-slate-600 xl:max-w-[240px]" title={item.programa}>{item.programa}</td>
+                  <td className="whitespace-nowrap px-5 py-4 font-mono font-medium text-slate-700 num">{item.dni}</td>
+                  <td className="max-w-[170px] truncate px-5 py-4 text-slate-600 xl:max-w-[240px]" title={item.programa}>{item.programa}</td>
                   <td className="px-4 py-3"><StatusBadge value={item.estado} /></td>
-                  <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-slate-500 num">{item.fecha}</td>
+                  <td className="whitespace-nowrap px-5 py-4 font-mono text-xs text-slate-500 num">{item.fecha}</td>
                   <td className="px-4 py-3">
                     <div className="flex justify-end gap-0.5">
                       <Tooltip label="Ver detalle">
@@ -324,7 +324,7 @@ export default function InscripcionesPage() {
             </tbody>
           </table>
         </div>
-        <div className="flex flex-col gap-2 border-t border-line px-4 py-3 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-2 border-t border-line bg-slate-50/50 px-5 py-3.5 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between">
           <span className="num">
             Mostrando <strong className="font-mono text-navy">{desde}–{hasta}</strong> de <strong className="font-mono text-navy">{total}</strong> registro(s)
           </span>

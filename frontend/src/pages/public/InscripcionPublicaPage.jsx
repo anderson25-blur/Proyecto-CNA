@@ -15,7 +15,6 @@ import {
   IdCard,
   Loader2,
   Lock,
-  School,
   ShieldCheck,
   Sparkles,
   UserRound,

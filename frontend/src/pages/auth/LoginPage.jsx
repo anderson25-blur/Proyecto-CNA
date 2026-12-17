@@ -38,10 +38,10 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="grid min-h-screen lg:grid-cols-[1.1fr_1fr]">
+    <div className="grid min-h-screen bg-mist lg:grid-cols-[1.08fr_.92fr]">
       <section className="relative hidden overflow-hidden bg-navy lg:block">
         <img src="/images/login-bg.svg" alt="" className="absolute inset-0 h-full w-full object-cover" />
-        <div className="relative flex h-full flex-col justify-between p-12 text-white">
+        <div className="relative flex h-full flex-col justify-between p-10 text-white xl:p-14">
           <div className="flex items-center gap-3">
             <InstitutionalLogo className="h-14 w-14 rounded-full bg-white p-1 ring-2 ring-gold/60" />
             <div>
@@ -53,7 +53,7 @@ export default function LoginPage() {
             <span className="inline-flex items-center gap-1.5 rounded-full bg-gold/20 px-3 py-1 text-xs font-semibold text-gold-soft ring-1 ring-gold/40">
               <ShieldCheck size={13} /> Acceso restringido por rol
             </span>
-            <h1 className="mt-4 max-w-lg font-display text-5xl font-extrabold leading-[1.05]">
+            <h1 className="mt-5 max-w-xl font-display text-4xl font-extrabold leading-[1.08] tracking-[-0.04em] xl:text-5xl">
               Gestión de postulantes del <span className="text-gold-soft">Centro de Nivelación</span>
             </h1>
             <p className="mt-5 max-w-md text-white/70">
@@ -69,7 +69,7 @@ export default function LoginPage() {
           <Link to="/" className="mb-6 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-navy">
             <ArrowLeft size={16} /> Volver a la ficha pública
           </Link>
-          <form onSubmit={onSubmit} className="card relative overflow-hidden p-7 sm:p-8">
+          <form onSubmit={onSubmit} className="card relative overflow-hidden p-7 shadow-lift sm:p-9">
             <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-navy via-navy-royal to-gold" />
             <div className="mb-6 flex items-center gap-3 lg:hidden">
               <InstitutionalLogo className="h-12 w-12" />

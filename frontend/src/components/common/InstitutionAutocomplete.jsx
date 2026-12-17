@@ -20,9 +20,11 @@ export default function InstitutionAutocomplete({
   const debouncedQuery = useDebouncedValue(query.trim(), 250);
 
   useEffect(() => {
-    setQuery(selectedInstitution?.nombre ?? '');
-    setResults([]);
-    setOpen(false);
+    if (selectedInstitution) {
+      setQuery(selectedInstitution.nombre);
+      setResults([]);
+      setOpen(false);
+    }
   }, [selectedInstitution?.id, selectedInstitution?.nombre]);
 
   useEffect(() => {
@@ -52,7 +54,7 @@ export default function InstitutionAutocomplete({
     return () => {
       active = false;
     };
-  }, [debouncedQuery, selectedInstitution]);
+  }, [debouncedQuery, selectedInstitution?.id, selectedInstitution?.nombre]);
 
   function changeQuery(value) {
     setQuery(value);

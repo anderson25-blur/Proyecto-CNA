@@ -387,6 +387,7 @@ export default function InscripcionesPage() {
           <label><span className="label">Apellidos</span><input className="select" value={form.apellidos} onChange={(e) => setForm({ ...form, apellidos: e.target.value })} required maxLength={120} /></label>
           <div className="sm:col-span-2">
             <InstitutionAutocomplete
+              key={editar?.id ?? 'nueva-edicion'}
               selectedInstitution={institucionSeleccionada}
               onSelect={(item) => {
                 setInstitucionSeleccionada(item);

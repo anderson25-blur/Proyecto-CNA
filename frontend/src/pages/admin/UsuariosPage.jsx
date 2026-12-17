@@ -30,7 +30,7 @@ export default function UsuariosPage() {
   const [verPassword, setVerPassword] = useState(false);
 
   return (
-    <div className="space-y-5">
+    <div className="page-enter space-y-6">
       <PageHeader
         eyebrow="Seguridad y accesos"
         title="Usuarios"
@@ -43,26 +43,26 @@ export default function UsuariosPage() {
         rows={crud.items}
         empty={{ title: 'Sin usuarios', message: 'Crea la primera cuenta del personal.' }}
         renderRow={(item) => (
-          <tr key={item.id} className="transition hover:bg-mist/70">
-            <td className="px-4 py-3">
+          <tr key={item.id} className="transition-colors duration-150 hover:bg-slate-50/90">
+            <td className="px-5 py-4">
               <div className="flex items-center gap-3">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-navy to-navy-royal font-display text-xs font-bold text-white">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-navy to-[#24516E] font-display text-xs font-bold text-white">
                   {item.usuario.slice(0, 2).toUpperCase()}
                 </span>
                 <div>
                   <p className="font-mono font-semibold text-navy">{item.usuario}</p>
-                  {item.usuario === user?.usuario ? <p className="text-[11px] font-semibold text-gold">Tu cuenta</p> : null}
+                  {item.usuario === user?.usuario ? <p className="text-[11px] font-semibold text-teal-700">Tu cuenta</p> : null}
                 </div>
               </div>
             </td>
-            <td className="px-4 py-3">
+            <td className="px-5 py-4">
               <span className={cn('inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset', ROL_BADGE[item.rol])}>
                 {item.rol === 'ROLE_ADMIN' ? <ShieldCheck size={12} /> : null}
                 {ROLE_LABELS[item.rol] || item.rol}
               </span>
             </td>
-            <td className="px-4 py-3"><StatusBadge value={item.estado} /></td>
-            <td className="px-4 py-3">
+            <td className="px-5 py-4"><StatusBadge value={item.estado} /></td>
+            <td className="px-5 py-4">
               <div className="flex justify-end gap-0.5">
                 <Tooltip label="Editar"><button type="button" className="icon-btn" aria-label="Editar" onClick={() => { setVerPassword(false); setForm({ ...item, password: '' }); }}><Pencil size={16} /></button></Tooltip>
                 <Tooltip label="Eliminar"><button type="button" className="icon-btn hover:!bg-red-50 hover:!text-red-600" aria-label="Eliminar" onClick={() => crud.setBorrar(item)}><Trash2 size={16} /></button></Tooltip>
@@ -83,7 +83,7 @@ export default function UsuariosPage() {
           <form onSubmit={crud.guardar} className="space-y-4">
             <label className="block">
               <span className="label">Usuario</span>
-              <input className="select font-mono" value={form.usuario} onChange={(e) => setForm({ ...form, usuario: e.target.value })} required minLength={4} maxLength={40} pattern="[a-zA-Z0-9._\-]+" title="Letras, números, punto, guion y guion bajo" />
+              <input className="field font-mono" value={form.usuario} onChange={(e) => setForm({ ...form, usuario: e.target.value })} required minLength={4} maxLength={40} pattern="[a-zA-Z0-9._\-]+" title="Letras, números, punto, guion y guion bajo" />
             </label>
             <label className="block">
               <span className="label">{form.id ? 'Nueva contraseña (opcional)' : 'Contraseña'}</span>
@@ -109,8 +109,8 @@ export default function UsuariosPage() {
               <legend className="label">Rol</legend>
               <div className="grid gap-2">
                 {ROLES.map((r) => (
-                  <label key={r.value} className={cn('flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 transition', form.rol === r.value ? 'border-navy-royal bg-navy-royal/5 ring-2 ring-navy-royal/10' : 'border-line hover:bg-mist')}>
-                    <input type="radio" name="rol" className="mt-1 accent-navy-royal" checked={form.rol === r.value} onChange={() => setForm({ ...form, rol: r.value })} />
+                  <label key={r.value} className={cn('flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 transition', form.rol === r.value ? 'border-teal-500 bg-teal-50/70 ring-2 ring-teal-500/10' : 'border-line hover:bg-mist')}>
+                    <input type="radio" name="rol" className="mt-1 accent-teal-600" checked={form.rol === r.value} onChange={() => setForm({ ...form, rol: r.value })} />
                     <span>
                       <span className="block text-sm font-semibold text-navy">{ROLE_LABELS[r.value]}</span>
                       <span className="block text-xs text-slate-500">{r.texto}</span>

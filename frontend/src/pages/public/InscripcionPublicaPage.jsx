@@ -155,10 +155,10 @@ export default function InscripcionPublicaPage() {
   const sinConvocatoria = convocatoriaLista && !convocatoria;
 
   return (
-    <div className="min-h-screen bg-mist bg-[url('/images/pattern-grid.svg')]">
-      <header className="sticky top-0 z-30 border-b border-line bg-white/85 backdrop-blur-md">
+    <div className="min-h-screen bg-[#F4F7FA] bg-[url('/images/pattern-grid.svg')]">
+      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 shadow-[0_4px_22px_rgba(15,35,55,0.045)] backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:px-6">
-          <InstitutionalLogo className="h-11 w-11 rounded-full bg-white ring-2 ring-gold/40" />
+          <InstitutionalLogo className="h-12 w-12 rounded-2xl bg-white p-0.5 shadow-sm ring-1 ring-teal-100" />
           <div className="min-w-0">
             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">IESTP</p>
             <p className="truncate font-display text-sm font-bold text-navy sm:text-base">Andrés Avelino Cáceres Dorregaray</p>
@@ -173,23 +173,23 @@ export default function InscripcionPublicaPage() {
         </div>
       </header>
 
-      <main className="mx-auto grid max-w-7xl gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:py-12">
+      <main className="mx-auto grid max-w-[1360px] gap-7 px-4 py-6 sm:px-6 sm:py-9 xl:grid-cols-[0.94fr_1.06fr] xl:gap-10 xl:py-11">
         <section className="space-y-6">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            className="relative overflow-hidden rounded-3xl bg-navy text-white shadow-lift"
+            className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-navy-deep via-navy to-[#174B67] text-white shadow-[0_24px_60px_rgba(11,31,51,0.18)] ring-1 ring-white/10"
           >
-            <img src="/images/hero-campus.svg" alt="Ilustración del campus del instituto" className="h-44 w-full object-cover sm:h-52" />
-            <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-transparent to-navy sm:h-52" />
-            <div className="relative -mt-16 px-6 pb-7 sm:px-8">
+            <img src="/images/hero-campus.svg" alt="Ilustración del campus del instituto" className="h-48 w-full object-cover opacity-90 sm:h-60" />
+            <div className="absolute inset-0 bg-gradient-to-b from-navy/5 via-navy/15 to-navy" />
+            <div className="relative -mt-20 px-6 pb-8 sm:-mt-24 sm:px-9 sm:pb-10">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-gold/20 px-3 py-1 text-xs font-semibold text-gold-soft ring-1 ring-gold/40">
                 <Sparkles size={13} /> Inscripciones abiertas
               </span>
-              <h1 className="mt-3 font-display text-3xl font-extrabold leading-tight sm:text-4xl">
+              <h1 className="mt-4 max-w-xl font-display text-[2rem] font-extrabold leading-[1.12] tracking-tight sm:text-[2.65rem]">
                 Centro de Nivelación <span className="text-gold-soft">Académica</span>
               </h1>
-              <p className="mt-3 max-w-lg text-sm leading-6 text-white/75">
+              <p className="mt-4 max-w-xl text-sm leading-7 text-slate-100/80 sm:text-[15px]">
                 Regístrate como postulante a los programas de estudio del instituto. Valida tu DNI, elige tu carrera y obtén tu constancia digital.
               </p>
               {convocatoria ? (
@@ -208,7 +208,7 @@ export default function InscripcionPublicaPage() {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 + i * 0.08 }}
-                className="card p-4"
+                className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_8px_24px_rgba(15,35,55,0.04)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_rgba(15,35,55,0.07)]"
               >
                 <span className="grid h-9 w-9 place-items-center rounded-xl bg-gold-pale text-gold"><b.icon size={18} /></span>
                 <p className="mt-3 text-sm font-bold text-navy">{b.titulo}</p>
@@ -217,7 +217,7 @@ export default function InscripcionPublicaPage() {
             ))}
           </div>
 
-          <div className="card p-5">
+          <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_8px_24px_rgba(15,35,55,0.04)] sm:p-6">
             <p className="eyebrow">¿Cómo inscribirte?</p>
             <ol className="mt-4 space-y-0">
               {PASOS.map((paso, i) => {
@@ -248,7 +248,7 @@ export default function InscripcionPublicaPage() {
             </ol>
           </div>
 
-          <div className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
+          <div className="flex flex-col gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_8px_24px_rgba(15,35,55,0.04)] sm:flex-row sm:items-center sm:p-6">
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-navy text-gold-soft"><Building2 size={20} /></span>
             <div className="flex-1">
               <p className="text-sm font-bold text-navy">Canales de atención</p>
@@ -269,12 +269,12 @@ export default function InscripcionPublicaPage() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="card relative overflow-hidden p-6 sm:p-8 lg:sticky lg:top-24"
+            className="relative overflow-hidden rounded-[28px] border border-slate-200/80 bg-white p-5 shadow-[0_24px_64px_rgba(15,35,55,0.09)] sm:p-8 xl:sticky xl:top-24"
           >
-            <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-navy via-navy-royal to-gold" />
+            <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-navy via-blue-500 to-teal-400" />
             <div className="mb-6">
               <p className="eyebrow">Ficha de inscripción</p>
-              <h2 className="font-display text-2xl font-bold text-navy">Datos del postulante</h2>
+              <h2 className="mt-1 font-display text-[1.65rem] font-extrabold tracking-tight text-navy">Datos del postulante</h2>
               <p className="mt-1 text-sm text-slate-500">Todos los campos son obligatorios.</p>
             </div>
 
@@ -290,7 +290,7 @@ export default function InscripcionPublicaPage() {
                 <input
                   ref={dniRef}
                   className={cn(
-                    'w-full rounded-2xl border-2 bg-white py-4 pl-14 pr-40 font-mono text-2xl font-semibold tracking-[0.3em] text-navy outline-none transition placeholder:tracking-normal placeholder:text-slate-300 num',
+                    'w-full rounded-2xl border-2 bg-slate-50/70 py-4 pl-14 pr-40 font-mono text-2xl font-bold tracking-[0.3em] text-navy outline-none transition placeholder:tracking-normal placeholder:text-slate-300 focus:bg-white num',
                     consulta === 'ok' && 'border-emerald-400 bg-emerald-50/40',
                     consulta === 'error' && 'border-red-300',
                     consulta !== 'ok' && consulta !== 'error' && 'border-line focus:border-navy-royal focus:ring-4 focus:ring-navy-royal/10',
@@ -360,12 +360,12 @@ export default function InscripcionPublicaPage() {
 
             <label className="mt-4 block">
               <span className="label">Celular (WhatsApp)</span>
-              <div className="flex rounded-xl border border-line bg-white transition focus-within:border-navy-royal focus-within:ring-4 focus-within:ring-navy-royal/10 hover:border-slate-300">
+              <div className="flex rounded-2xl border border-slate-200 bg-slate-50/60 transition focus-within:border-teal-500 focus-within:bg-white focus-within:ring-4 focus-within:ring-teal-500/10 hover:border-slate-300">
                 <span className="flex items-center gap-1.5 border-r border-line px-3 font-mono text-sm font-semibold text-slate-600 num">
                   <WhatsAppIcon size={17} className="text-emerald-500" /> +51
                 </span>
                 <input
-                  className="w-full rounded-r-xl bg-transparent px-3 py-3 font-mono text-sm tracking-wider text-slate-800 outline-none placeholder:font-sans placeholder:tracking-normal placeholder:text-slate-400 num"
+                  className="w-full rounded-r-2xl bg-transparent px-3.5 py-3.5 font-mono text-sm tracking-wider text-slate-800 outline-none placeholder:font-sans placeholder:tracking-normal placeholder:text-slate-400 num"
                   inputMode="numeric"
                   maxLength={9}
                   placeholder="9 dígitos, inicia con 9"
@@ -402,7 +402,7 @@ export default function InscripcionPublicaPage() {
 
             <motion.button
               whileTap={{ scale: 0.98 }}
-              className="btn-gold mt-6 w-full !py-3.5 text-base"
+              className="btn-gold mt-7 w-full !rounded-2xl !py-4 text-[15px] shadow-[0_10px_22px_rgba(15,139,141,0.18)]"
               type="submit"
               disabled={enviando || sinConvocatoria || !institucionSeleccionada || consulta !== 'ok'}
             >
@@ -417,7 +417,7 @@ export default function InscripcionPublicaPage() {
         </section>
       </main>
 
-      <footer className="border-t border-line bg-white py-5 text-center text-xs text-slate-400">
+      <footer className="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-400">
         © {new Date().getFullYear()} IESTP &quot;Andrés Avelino Cáceres Dorregaray&quot; · Centro de Nivelación Académica
       </footer>
 

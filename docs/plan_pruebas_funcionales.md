@@ -2,11 +2,11 @@
 
 Las pruebas automáticas están en:
 
-- `InscripcionPublicaServiceTest`: registro válido, duplicado, convocatoria ausente, programa inactivo, periodo vencido, escape de comodines `LIKE` y lista blanca de ordenamiento.
-- `PublicInscripcionControllerTest`: MockMvc sobre la ficha pública. Rechaza DNI y celular inválidos, consulta un DNI de 8 dígitos y crea la inscripción.
+- `InscripcionPublicaServiceTest`: registro válido con institución seleccionada, celular inválido, duplicado, convocatoria ausente, programa inactivo, institución inactiva, periodo vencido, escape de comodines `LIKE` y lista blanca de ordenamiento.
+- `PublicInscripcionControllerTest`: MockMvc sobre la ficha pública. Rechaza DNI, celular e institución faltante, consulta un DNI de 8 dígitos, busca instituciones en el catálogo y crea una inscripción.
 - `ReporteExportStrategyTest`: el mismo contrato de datos y metadatos (filtros y fecha de emisión) produce un `.xlsx` (cabecera ZIP `PK`) y un `.pdf` (cabecera `%PDF`); el PDF también se genera cuando no hay filas.
 
-Total: 13 pruebas, todas en verde.
+El flujo del catálogo cuenta con pruebas unitarias y de controlador. La cantidad final y el estado de ejecución se confirmarán con el workflow CI de GitHub Actions.
 
 Ejecución: `mvn test` dentro de `backend`. No requiere MySQL porque los colaboradores se simulan y MockMvc se levanta en modo standalone.
 
@@ -18,7 +18,7 @@ Ejecución: `mvn test` dentro de `backend`. No requiere MySQL porque los colabor
 | CP02 | DNI con formato inválido | Enviar la ficha con DNI `12` y celular `123`. | HTTP 400 y mensajes por campo. La interfaz no navega a la constancia. |
 | CP03 | DNI no encontrado | Consultar un DNI de 8 dígitos que RENIEC no reconoce. | Alerta en español. Los nombres siguen editables. |
 | CP04 | RENIEC no disponible | Detener la red o usar un token vacío. | Mensaje 502/503, sin caída de la página. |
-| CP05 | Inscripción correcta | Completar la ficha con celular `9########` y un programa activo. | HTTP 201, constancia con código, botón de impresión y emblema. |
+| CP05 | Inscripción correcta | Validar DNI, seleccionar una institución activa del catálogo ESCALE, completar celular `9########` y elegir un programa activo. | HTTP 201, constancia con código, botón de impresión y emblema. |
 | CP06 | Duplicado | Repetir el mismo DNI en la convocatoria activa. | HTTP 409. No se crea una segunda fila. |
 | CP07 | Fuera de periodo o sin convocatoria | Cerrar la convocatoria o mover sus fechas. | La ficha informa que no hay convocatoria activa o que está fuera de periodo. |
 | CP08 | Login por rol | Entrar con `admin`, `operador` y `consulta`. | Cada uno ve solo su menú. La etiqueta de rol cambia de color. |
@@ -33,6 +33,7 @@ Ejecución: `mvn test` dentro de `backend`. No requiere MySQL porque los colabor
 | CP17 | Búsqueda instantánea | Escribir parte de un apellido sin pulsar botones. | La tabla se filtra en menos de medio segundo; **Limpiar** restablece todos los filtros. |
 | CP18 | PDF con filtros | Filtrar por programa y exportar PDF. | Cabecera azul marino con escudo, fecha y hora de emisión, línea "Filtros aplicados: Programa: …", filas alternadas y "Total de registros: N" en el pie. |
 | CP19 | Constancia imprimible | Registrar una ficha y pulsar **Imprimir constancia**. | La vista de impresión contiene solo la constancia con código, datos, firma y sello. **Nueva inscripción** limpia la ficha. |
+| CP21 | Catálogo ESCALE | Buscar por nombre, código modular y localidad; probar niveles básicos, CEBA, CETPRO y educación superior no universitaria. | Se muestran servicios activos de todas las modalidades importadas, el usuario elige un registro y el backend almacena su ID oficial. Los servicios inactivos no se ofrecen para nuevas inscripciones. |
 | CP20 | Menú responsivo | Contraer el menú en escritorio y abrirlo en un ancho de teléfono. | En escritorio queda solo con íconos y recuerda la preferencia; en móvil se abre como panel deslizable con fondo oscurecido. |
 
 ## Evidencia automática de SQLi

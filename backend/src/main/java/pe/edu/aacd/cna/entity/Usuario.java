@@ -21,7 +21,7 @@ public class Usuario {
     @Column(nullable = false, unique = true, length = 40)
     private String usuario;
 
-    @Column(nullable = false, length = 80)
+    @Column(nullable = false, length = 255)
     private String password;
 
     @Enumerated(EnumType.STRING)

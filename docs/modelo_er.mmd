@@ -1,14 +1,30 @@
 erDiagram
+  INSTITUCIONES_EDUCATIVAS ||--o{ POSTULANTES : procedencia
   POSTULANTES ||--o{ INSCRIPCIONES : registra
   PROGRAMAS_ESTUDIO ||--o{ INSCRIPCIONES : ofrece
   CONVOCATORIAS ||--o{ INSCRIPCIONES : convoca
 
+  INSTITUCIONES_EDUCATIVAS {
+    bigint id PK
+    varchar codigo_modular
+    varchar anexo
+    varchar codigo_local
+    varchar codigo_institucion
+    varchar nombre
+    varchar nivel_modalidad
+    varchar tipo_gestion
+    varchar departamento
+    varchar provincia
+    varchar distrito
+    boolean activo
+  }
   POSTULANTES {
     bigint id PK
     char dni UK
     varchar nombres
     varchar apellidos
     varchar colegio
+    bigint institucion_educativa_id FK
     varchar celular
   }
   PROGRAMAS_ESTUDIO {

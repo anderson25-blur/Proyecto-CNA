@@ -9,6 +9,7 @@ public record InscripcionResponse(
         String nombres,
         String apellidos,
         String colegio,
+        Long institucionEducativaId,
         String celular,
         Long programaId,
         String programa,
